@@ -9,13 +9,17 @@ from Helpers.results import CovererResult, DatasetResult, FilterResult
 
 LABEL = "Width Balanced"
 DESCRIPTION = """
-There is Some stuff I could add but
+The Width Balanced Cover, sometimes called a balanced cover, is a cover
+consisting of equal length (resolution) intervals with a specified 
+percent overlap (gain) between neighboring intervals.
 
-it would look like
+This is by far the most common cover scheme used in the literature, though 
+finding the optimal choice of resolution and gain parameters requires 
+sampling a window of parameters either by manual inspection or some other method.
 
-$$
-\\Gamma = 2
-$$
+For this implementation, the intervals are assumed to cover exactly $\\text{diam}(f[X])$
+and so simply specifying the size of the cover and the overlap percent 
+determines the resolution.
 """
 ACCEPTS_DIM = 1
 PARAMS = [
