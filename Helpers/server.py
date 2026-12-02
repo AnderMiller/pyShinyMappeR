@@ -73,12 +73,18 @@ def make_server(
             mod = cover_modules[module_id]
             params = {p.id: input[f"{module_id}__{p.id}"]() for p in mod.PARAMS}
             logger.info(f"UPDATING COVER: \n {module_id}: {params}")
+
+            # can't use Context since that triggers an infinite recursive update.
+            cluster_module_id = input.cluster_select()
+            cluster_mod = cluster_modules[input.cluster_select()]
+            cluster_params = {p.id: input[f"{cluster_module_id}__{p.id}"]() for p in cluster_mod.PARAMS}
             return mod.result(
                 data=current_dataset(),
                 filtered=current_filtered_dataset(),
                 params=params,
                 modules=cover_modules,
                 module_id=module_id,
+                cluster_params=cluster_params,
             )
 
         @reactive.calc
