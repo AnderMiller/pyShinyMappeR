@@ -69,8 +69,10 @@ def result(
     params: dict,
     modules: Any,
     module_id: Any,
+    cluster_params: dict,
 ):
     cover_elements, intervals = cover(filtered.filtered_data, params)
+    print(cover_elements[0])
     return CovererResult(
         params=params,
         module_id=module_id,
