@@ -64,6 +64,7 @@ class CovererResult(BasicResult):
     """Cover is a list[list[int,...]] of filter-data index values.
     Each inner list is a cover element."""
     intervals: Optional[list[Interval]] = None
+    ad_scores: Optional[list[float]] = None
 
 
 @dataclass
