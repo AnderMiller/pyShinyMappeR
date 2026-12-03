@@ -54,7 +54,7 @@ class GInterval(Interval):
     __slots__ = ("members", "filtered_data", "ad_score")
 
     def __init__(self, members, left, right, filtered_data, closed="both"):
-        super().__init__(left, right, closed)   # validation + C-level fields
+        super().__init__(left, right, 'both')   # talk to pandas Interval
         self.members = np.asarray(members)
         self.filtered_data = np.asarray(filtered_data)
         self.ad_score = self._ad_statistic()
@@ -64,7 +64,7 @@ class GInterval(Interval):
         if n < min_size:
             return 0.0
         a2 = anderson(self.filtered_data[self.members], method="interpolate")
-        return float(a2.statistic * (1 + 4 / n - 25 / n**2))
+        return float(a2.statistic * (1 + 4 / n - 25 / n**2)) #type: ignore
 
     def __lt__(self, other):
         if not isinstance(other, GInterval):
@@ -96,8 +96,8 @@ def _split(interval: GInterval, filtered_data: np.ndarray, g_overlap: float, see
 
 
     # assumes 1D
-    means: np.ndarray = gmm_result.means_.flatten()
-    covariances: np.ndarray = gmm_result.covariances_.flatten()
+    means: np.ndarray = gmm_result.means_.flatten() #type: ignore
+    covariances: np.ndarray = gmm_result.covariances_.flatten() #type: ignore
 
     index = np.argsort(means)
     left_mean, right_mean = means[index]
@@ -229,6 +229,6 @@ def result(
         modules=modules,
         label=LABEL,
         cover=cover_elements,
-        intervals=intervals,
+        intervals=intervals, #type:ignore
         ad_scores=ad_scores,
     )
